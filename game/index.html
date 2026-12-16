@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏮</text></svg>">
+<title>Pasar Malam Pelabuhan — Spot the Difference</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #12072b; overflow: hidden;
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif; }
+  #fit { position: absolute; left: 50%; top: 50%; width: 1280px; height: 800px; transform-origin: center; }
+  #stage { width: 1280px; height: 800px; display: flex; flex-direction: column; color: #fff7e0;
+    background: linear-gradient(165deg, #1c0b38, #33135e 55%, #4a145e); padding: 8px 14px 6px; }
+  header { height: 66px; display: flex; align-items: center; gap: 16px; }
+  .brand { width: 400px; }
+  .brand h1 { font-family: Georgia, serif; font-size: 32px; color: #ffd23f; line-height: 1;
+    text-shadow: 0 2px 0 #0008; white-space: nowrap; }
+  .brand p { font-size: 16px; color: #e9d5ff; margin-top: 4px; white-space: nowrap; }
+  .brand p b { color: #fff; }
+  #counter { flex: 1; text-align: center; }
+  #counter .big { display: inline-block; background: #fff8e7; color: #4a145e; border: 4px solid #ff5964;
+    border-radius: 999px; padding: 1px 30px 4px; font-size: 38px; font-weight: 900; line-height: 1.08;
+    box-shadow: 0 4px 0 #0007; }
+  #counter .big span { color: #c0392b; }
+  .hud { width: 400px; display: flex; justify-content: flex-end; gap: 9px; }
+  .stat { background: #ffffff1f; border: 2px solid #ffffff3d; border-radius: 14px;
+    padding: 4px 13px; text-align: center; min-width: 92px; }
+  .stat small { display: block; font-size: 11px; letter-spacing: 2px; color: #e9d5ff; }
+  .stat b { font-size: 25px; line-height: 1.05; }
+  main { flex: 1; display: flex; gap: 14px; padding-top: 6px; min-height: 0; }
+  .panelWrap { position: relative; flex: 1; border-radius: 18px; overflow: hidden;
+    border: 4px solid #ffd23f; box-shadow: 0 8px 24px #000a; cursor: crosshair; background: #1c0b38; }
+  .panelWrap svg.scene, .panelWrap svg.overlay { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .tag { position: absolute; left: 12px; top: 10px; z-index: 5; background: #2a1450e6; color: #ffd23f;
+    font-weight: 800; letter-spacing: 2px; font-size: 14px; padding: 4px 14px; border-radius: 999px;
+    border: 2px solid #ffd23f; }
+  .cross { position: absolute; z-index: 6; width: 48px; height: 48px; margin: -24px; pointer-events: none; display: none; }
+  .cross::before, .cross::after { content: ""; position: absolute; background: #ff5964; box-shadow: 0 0 0 2px #fff; }
+  .cross::before { left: 22px; top: 0; width: 4px; height: 48px; }
+  .cross::after { top: 22px; left: 0; height: 4px; width: 48px; }
+  .cross i { position: absolute; inset: 9px; border: 3px solid #ff5964; border-radius: 50%;
+    box-shadow: 0 0 0 2px #fff, inset 0 0 0 2px #fff; }
+  .missX { position: absolute; z-index: 7; font-size: 46px; font-weight: 900; color: #ff5964;
+    text-shadow: 0 0 7px #fff, 0 0 3px #fff; transform: translate(-50%,-55%); pointer-events: none;
+    animation: pop .7s ease-out forwards; }
+  @keyframes pop { 0% { scale: .4; opacity: 0; } 30% { scale: 1.25; opacity: 1; } 100% { scale: 1; opacity: 0; } }
+  .shake { animation: shake .35s; }
+  @keyframes shake { 25% { translate: -6px 0; } 55% { translate: 6px 0; } 80% { translate: -3px 0; } }
+  footer { height: 40px; display: flex; align-items: center; gap: 14px; padding-top: 5px; }
+  #msg { flex: 1; font-size: 19px; font-weight: 700; color: #ffeeb0; white-space: nowrap; overflow: hidden; }
+  #dots { font-size: 17px; letter-spacing: 5px; color: #ffd23f; }
+  button { font: inherit; font-weight: 800; font-size: 17px; border-radius: 999px; cursor: pointer;
+    border: 3px solid #ffd23f; background: #ff5964; color: #fff; padding: 5px 22px; box-shadow: 0 3px 0 #0007; }
+  button:disabled { opacity: .45; cursor: default; }
+  button.ghost { background: #2a1450; color: #ffd23f; }
+  #overlay { position: absolute; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center;
+    background: #12072bcc; }
+  #overlay .card { background: #fff8e7; color: #33135e; border: 5px solid #ffd23f; border-radius: 26px;
+    padding: 34px 54px; text-align: center; box-shadow: 0 16px 50px #000c; max-width: 720px; }
+  #overlay h2 { font-family: Georgia, serif; font-size: 46px; color: #7c1d4e; }
+  #overlay p { font-size: 21px; margin: 12px 0 20px; line-height: 1.45; }
+  #overlay .stars { font-size: 44px; letter-spacing: 8px; color: #e8a100; }
+</style>
+</head>
+<body>
+<div id="fit"><div id="stage">
+  <header>
+    <div class="brand"><h1>🏮 Pasar Malam Pelabuhan</h1><p id="sceneLabel"></p></div>
+    <div id="counter"><div class="big"><span id="leftNum">9</span> perbedaan lagi</div></div>
+    <div class="hud">
+      <div class="stat"><small>SKOR</small><b id="score">0</b></div>
+      <div class="stat"><small>STREAK</small><b id="streak">×0</b></div>
+      <div class="stat"><small>WAKTU</small><b id="time">0:00</b></div>
+    </div>
+  </header>
+  <main>
+    <div class="panelWrap" id="wrapL"><div class="tag">ASLI</div><div class="cross" id="crossL"><i></i></div></div>
+    <div class="panelWrap" id="wrapR"><div class="tag">BERBEDA</div><div class="cross" id="crossR"><i></i></div></div>
+  </main>
+  <footer>
+    <div id="msg">Klik perbedaan di salah satu panel. Panah + Enter juga bisa.</div>
+    <div id="dots"></div>
+    <button id="hintBtn">💡 Hint (−150)</button>
+    <button id="restartBtn" class="ghost">↻ Ulang</button>
+  </footer>
+  <div id="overlay"><div class="card">
+    <div class="stars" id="ovStars">★★★</div>
+    <h2 id="ovTitle"></h2><p id="ovText"></p>
+    <button id="ovBtn"></button>
+  </div></div>
+</div></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

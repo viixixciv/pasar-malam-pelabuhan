@@ -18,9 +18,71 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
+import { PANEL, SCENES, renderScene } from './game/src/scene.js';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+// Pasar Malam Pelabuhan refuses to package a registry the player could not fairly finish.
+// This bootstrap audit exercises the shipped scene data and renderer before any file is
+// copied, so a broken target, a duplicate identifier, or an indistinguishable pair stops
+// the run instead of quietly reaching the dossier.
+type HarbourRegistryAudit = {
+  sceneCount: number;
+  differenceCount: number;
+  narrowestTargetSide: number;
+};
+
+function auditHarbourRegistry(): HarbourRegistryAudit {
+  const faults: string[] = [];
+  let differenceCount = 0;
+  let narrowestTargetSide = Number.POSITIVE_INFINITY;
+
+  if (SCENES.length !== 5) faults.push(`expected 5 harbour scenes, found ${SCENES.length}`);
+
+  SCENES.forEach((scene, sceneIndex) => {
+    const identifiers = new Set<string>();
+    if (scene.diffs.length !== 9) {
+      faults.push(`${scene.name}: expected 9 differences, found ${scene.diffs.length}`);
+    }
+
+    for (const target of scene.diffs) {
+      differenceCount += 1;
+      narrowestTargetSide = Math.min(narrowestTargetSide, target.w, target.h);
+      if (identifiers.has(target.id)) faults.push(`${scene.name}: duplicate target ${target.id}`);
+      identifiers.add(target.id);
+      if (target.w < 64 || target.h < 64) {
+        faults.push(`${scene.name}/${target.id}: target is below the 64-unit readability floor`);
+      }
+      if (target.x < 0 || target.y < 0 || target.x + target.w > PANEL.w || target.y + target.h > PANEL.h) {
+        faults.push(`${scene.name}/${target.id}: target extends beyond the ${PANEL.w}x${PANEL.h} panel`);
+      }
+      if (typeof target.label !== 'string' || target.label.trim().length === 0) {
+        faults.push(`${scene.name}/${target.id}: target has no player-facing label`);
+      }
+    }
+
+    const original = renderScene(sceneIndex, false);
+    if (original === renderScene(sceneIndex, true)) {
+      faults.push(`${scene.name}: the two panels render identically`);
+    }
+    if (original !== renderScene(sceneIndex, false)) {
+      faults.push(`${scene.name}: rendering changed between identical calls`);
+    }
+  });
+
+  if (faults.length > 0) {
+    throw new Error(`Pasar Malam Pelabuhan registry audit failed:\n- ${faults.join('\n- ')}`);
+  }
+  return { sceneCount: SCENES.length, differenceCount, narrowestTargetSide };
+}
+
+const harbourAudit = auditHarbourRegistry();
+console.log(
+  `Pasar Malam Pelabuhan: ${harbourAudit.sceneCount} scenes, `
+  + `${harbourAudit.differenceCount} differences, `
+  + `narrowest target side ${harbourAudit.narrowestTargetSide} panel units`,
+);
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });

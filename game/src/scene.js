@@ -13,7 +13,7 @@ export const SCENES = [
     name: 'Dermaga Lampion', sub: 'Kapal pinisi berlabuh',
     diffs: [
       D('moon', 478, 34, 84, 84, 'Bulan sabit / purnama'),
-      D('big-lantern', 392, 92, 76, 92, 'Lampion raksasa hilang'),
+      D('big-lantern', 224, 122, 76, 92, 'Lampion raksasa hilang'),
       D('sail', 330, 150, 150, 190, 'Layar segitiga / persegi'),
       D('flag', 392, 96, 84, 64, 'Bendera tiang berubah'),
       D('crates', 36, 470, 150, 130, 'Tumpukan peti berkurang'),
@@ -119,7 +119,7 @@ function sceneDermaga(v) {
     ${v ? '' : '<path d="M96 148 q14 -14 28 0 q14 -14 28 0"/>'}
   </g>
   ${stringLights(120, 34, 7, ['#ff5964', '#ffd23f', '#3ec1d3', '#ff9f1c'])}
-  ${v ? '' : lantern(430, 138, 34, '#ff5964', '#7c1d2e')}
+  ${v ? '' : lantern(262, 168, 34, '#ff5964', '#7c1d2e')}
   <!-- pinisi -->
   <g>
     <path d="M300 470 L560 470 L520 540 L340 540 Z" fill="#5b3418" stroke="#2e1a08" stroke-width="6"/>
@@ -220,7 +220,7 @@ function scenePermainan(v) {
   <circle cx="310" cy="238" r="204" fill="none" stroke="#ff9f1c" stroke-width="13"/>
   <circle cx="310" cy="238" r="168" fill="none" stroke="#3ec1d3" stroke-width="6" stroke-dasharray="4 18"/>
   ${spokes}
-  ${v ? cabin(310, 78, '#3ec1d3') : cabin(310, 78, '#ff5964')}
+  ${v ? '<circle cx="310" cy="78" r="38" fill="#3ec1d3" stroke="#1c0b38" stroke-width="6"/><rect x="290" y="64" width="40" height="26" rx="8" fill="#e8fbff"/>' : cabin(310, 78, '#ff5964')}
   ${v ? '' : cabin(138, 238, '#ffd23f')}
   ${cabin(482, 238, '#95d95e')}${cabin(310, 398, '#ff9f1c')}
   ${cabin(188, 116, '#c084fc')}${cabin(432, 116, '#f472b6')}
@@ -272,6 +272,7 @@ function scenePanggung(v) {
     : '<path d="M70 84 h110 q-58 150 -6 250 q-52 96 -104 180Z" fill="#c0392b"/><path d="M70 84 h110 q-58 150 -6 250" fill="none" stroke="#ffd23f" stroke-width="10"/>'}
   <path d="M550 84 h-110 q58 150 6 250 q52 96 104 180Z" fill="${v ? '#3ec1d3' : '#c0392b'}"/>
   <path d="M550 84 h-110 q58 150 6 250" fill="none" stroke="#ffd23f" stroke-width="10"/>
+  ${v ? '<path d="M452 300 h98 l-10 44 h-78Z" fill="#ffd23f" stroke="#8a5a00" stroke-width="6"/>' : ''}
   <path d="M70 84 h480 v44 q-60 34 -120 0 q-60 34 -120 0 q-60 34 -120 0 q-60 34 -120 0Z" fill="#8e2455" stroke="#4a0f2e" stroke-width="6"/>
   <!-- singer + guitar -->
   ${silhouette('M196 514 q-8 -96 30 -132 l14 -44 q26 -10 40 16 l44 66 q26 44 8 94Z', '#3b1d5e')}
@@ -317,7 +318,7 @@ function sceneMercusuar(v) {
   <!-- lighthouse -->
   <g>
     <path d="M104 560 L128 206 h84 L236 560Z" fill="#f4ead5" stroke="#3a2410" stroke-width="7"/>
-    <path d="M118 330 h104 l8 104 h-120Z" fill="${v ? '#3ec1d3' : '#c0392b'}"/>
+    ${v ? '<path d="M118 330 h104 l8 104 h-120Z" fill="#3ec1d3"/><path d="M112 434 L226 330 l4 44 L118 462Z" fill="#f4ead5"/>' : '<path d="M118 330 h104 l8 104 h-120Z" fill="#c0392b"/>'}
     <path d="M108 470 h124 l4 90 h-132Z" fill="${v ? '#c0392b' : '#3ec1d3'}"/>
     <rect x="112" y="150" width="116" height="62" rx="12" fill="#241239" stroke="#ffd23f" stroke-width="7"/>
     ${v

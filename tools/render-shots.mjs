@@ -14,6 +14,8 @@ mkdirSync(profile, { recursive: true });
 mkdirSync(join(repo, 'screenshots'), { recursive: true });
 
 const server = spawn('node', ['serve.ts', '--port', '8947'], { cwd: repo, stdio: 'ignore' });
+const shim = spawn('python3', ['tools/local-shim.py', join(HOME, 'temporary/proxy-pmp.sock')],
+  { cwd: repo, stdio: 'ignore' });
 await new Promise((r) => setTimeout(r, 700));
 
 const chrome = spawn('/opt/hatch/bin/hatch-chromium-sandbox', [
@@ -66,8 +68,8 @@ await send('Emulation.setDeviceMetricsOverride',
   { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false }, sessionId);
 
 const shots = [
-  ['1-cover.jpg', 'cover'], ['2-hint.jpg', 'hint'],
-  ['3-wheel.jpg', 'wheel'], ['4-stage.jpg', 'stage'],
+  ['1-cover.jpg', 'cover'], ['2-loupe.jpg', 'loupe'],
+  ['3-deduction.jpg', 'deduction'], ['4-gallery.jpg', 'gallery'],
 ];
 for (const [name, shot] of shots) {
   const loaded = waitEvent('Page.loadEventFired', sessionId);
@@ -85,5 +87,5 @@ for (const [name, shot] of shots) {
   console.log(name, bytes.length, info.result.result.value);
 }
 console.log('problems:', problems.length ? problems : 'none');
-chrome.kill(); server.kill();
+chrome.kill(); server.kill(); shim.kill();
 process.exit(problems.length ? 1 : 0);

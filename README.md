@@ -4,14 +4,18 @@
 [![rank](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/viixixciv/pasar-malam-pelabuhan/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
 [![reward](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/viixixciv/pasar-malam-pelabuhan/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261216-0400)
 
-**Pasar Malam Pelabuhan** — a spot-the-difference game set in an Indonesian
-harbour night market. Five hand-built SVG scenes (pinisi dock, market gate,
-ferris-wheel game stalls, harbour orchestra stage, lighthouse), each with
-exactly 9 macro differences — 45 in all. Click either panel, or move the
-keyboard crosshair with the arrow keys and press Enter. Correct finds land a
-numbered ring on both panels and build a streak bonus; a miss costs 50 and
-breaks the streak; three hints ring one unfound zone for 150 each. Plays
-offline in a desktop browser from its own static files, mouse and keyboard.
+**Harbour Night Market** (*Pasar Malam Pelabuhan*) — a spot-the-difference
+game set in an Indonesian harbour night market. Five hand-built SVG scenes
+(lantern dock, market gate, games row, harbour stage, lighthouse point),
+each with exactly 9 differences — 45 in all, mixed 3 easy / 4 medium /
+2 hard, nine slip styles (vanished, reshaped, count, moved, pattern,
+swapped, resized, recoloured, text) over dense identical decoration.
+Pick a scene from the gallery, play Relaxed or Timed (2:00 per scene),
+click either panel or use the arrow-key crosshair, magnify with the 2x
+loupe, and read the named found-log: after each scene you deduce which
+trickster slipped the changes in from the plurality slip style (+150).
+Streaks pay bonus points, a miss costs 50, hints cost 150, best score is
+kept locally. Plays offline in a desktop browser, mouse and keyboard.
 
 ## Run it
 
